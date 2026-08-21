@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ablite-cli"
+version = "0.1.0"
+description = "A local, offline, RAG-enabled CLI chat interface for MLX models (e.g. Abliterated Qwen)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "textual>=0.40.0",
+    "rich>=13.0.0",
+    "mlx-vlm>=0.0.12",
+    "mlx>=0.10.0",
+    "huggingface-hub>=0.20.0",
+    "sentence-transformers>=2.2.2"
+]
+
+[project.scripts]
+ablite = "ablite_cli.app:main"
