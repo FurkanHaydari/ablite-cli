@@ -89,8 +89,46 @@ export async function loadModels() {
                 
                 const groupHeader = document.createElement('div');
                 groupHeader.className = 'model-group-header';
-                groupHeader.innerHTML = `<i class="fa-solid fa-cube"></i> ${base_repo}`;
+                groupHeader.style.display = 'flex';
+                groupHeader.style.justifyContent = 'space-between';
+                groupHeader.style.alignItems = 'center';
+                
+                groupHeader.innerHTML = `
+                    <div><i class="fa-solid fa-cube"></i> ${base_repo}</div>
+                    <button class="danger-btn small-btn group-delete-btn" data-repo="${base_repo}" title="Delete Repository" style="padding: 2px 8px; font-size: 0.8rem; background: transparent; color: var(--danger-color); border: 1px solid var(--danger-color); border-radius: 4px; cursor: pointer; transition: all 0.2s;"><i class="fa-solid fa-trash"></i></button>
+                `;
                 groupDiv.appendChild(groupHeader);
+                
+                // Add hover effect for the button
+                const deleteBtn = groupHeader.querySelector('.group-delete-btn');
+                if (deleteBtn) {
+                    deleteBtn.addEventListener('mouseenter', () => {
+                        deleteBtn.style.background = 'rgba(255, 59, 48, 0.1)';
+                    });
+                    deleteBtn.addEventListener('mouseleave', () => {
+                        deleteBtn.style.background = 'transparent';
+                    });
+                    
+                    deleteBtn.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        if (!confirm(t('confirm_delete_repo') || "Are you sure you want to completely delete this model repository from your disk?")) return;
+                        
+                        deleteBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+                        try {
+                            const res = await fetch('/api/models/delete', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ repo_id: base_repo })
+                            });
+                            if (res.ok) {
+                                loadModels(); // Reload list
+                            }
+                        } catch (err) {
+                            console.error("Failed to delete model", err);
+                            deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                        }
+                    });
+                }
                 
                 const variantList = document.createElement('div');
                 
@@ -138,6 +176,9 @@ export async function loadModels() {
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({ repo_id: repo_id })
                             });
+                            
+                            // Unload current model so next run uses new config
+                            await fetch('/api/model/unload', { method: 'POST', headers: { 'Content-Type': 'application/json' }});
                             loadModels();
                         });
                     }
