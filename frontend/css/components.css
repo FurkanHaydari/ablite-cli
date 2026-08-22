@@ -1,0 +1,302 @@
+.primary-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.primary-btn:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.danger-btn:hover {
+    background: rgba(244, 63, 94, 0.1);
+}
+
+/* Chat Area */
+.icon-btn {
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+.icon-btn:disabled {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+.small-btn {
+    padding: 0.5rem 1rem;
+    width: auto;
+    font-size: 0.9rem;
+}
+
+/* Progress Bar */
+.progress-container {
+    background: rgba(0,0,0,0.3);
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: width 0.3s ease;
+}
+
+/* Header & Model Selector */
+.model-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    background: var(--surface-bg);
+    backdrop-filter: blur(20px);
+}
+
+.model-selector-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.model-selector-group select {
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.model-selector-group select:hover {
+    border-color: rgba(255,255,255,0.2);
+}
+
+
+/* Toggle Switch Styling */
+.switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255,255,255,0.1);
+    transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 34px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #a1a1aa;
+    transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(16px);
+    background-color: white;
+}
+
+/* --- Segmented Control --- */
+.segmented-control {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 4px;
+    position: relative;
+    border: 1px solid var(--border-color);
+    margin: 1rem 0;
+    gap: 4px;
+}
+.segmented-control input {
+    display: none;
+}
+.segmented-control label {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.segmented-control label:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+.segmented-control input:checked + label {
+    color: var(--text-primary);
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+
+/* --- Memory Monitor Toast --- */
+.memory-monitor-toast {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    z-index: 1000;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: rgba(0,0,0,0.5);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    display: none;
+}
+
+/* --- Global Download Indicator Additions --- */
+.global-download-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.global-download-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.global-download-percent-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.global-progress-bg {
+    height: 4px;
+    background: rgba(0,0,0,0.3);
+}
+
+.global-progress-fill {
+    width: 0%;
+    height: 100%;
+}
+
+.global-download-name-text {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Buttons in Chat Input Area --- */
+.model-select-button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+
+.model-download-button {
+    margin-left: 0.5rem;
+    padding: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.stop-generating-button {
+    background: var(--danger-color) !important;
+    border: none !important;
+    padding: 0.3rem 0.8rem;
+}

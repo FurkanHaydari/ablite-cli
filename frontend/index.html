@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ablite - Secure AI</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/chat.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/modals.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Highlight.js for code blocks -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+</head>
+
+<body>
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-box glassmorphism">
+            <h1 data-i18n="app_title">Ablite Secure</h1>
+            <form id="login-form">
+                <input type="password" id="password-input" data-i18n-placeholder="password_placeholder"
+                    placeholder="Password" />
+                <button type="submit" id="login-btn" class="primary-btn"><i class="fa-solid fa-lock-open"></i> <span
+                        data-i18n="login_btn">Login</span></button>
+            </form>
+            <button type="button" id="forgot-password-btn" class="danger-btn"><i
+                    class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="forgot_password_btn">Forgot Password
+                    (Wipe Data)</span></button>
+            <div id="auth-error" class="error-text"></div>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="app-container" class="app-container hidden">
+        <!-- Memory Monitor -->
+        <div id="memory-monitor" class="memory-monitor-toast">
+            <i class="fa-solid fa-microchip"></i> RAM: <span id="mem-used">0</span> / <span id="mem-total">0</span> GB
+            (<span id="mem-percent">0</span>%)
+        </div>
+        <!-- Sidebar -->
+        <aside class="sidebar glassmorphism">
+            <div class="sidebar-header">
+                <h2 data-i18n="sidebar_title">Ablite</h2>
+                <button id="new-chat-btn" class="icon-btn" title="New Chat" data-i18n-title="new_chat_title"><i
+                        class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="chat-list" id="chat-list">
+                <!-- Dinamik sohbet listesi -->
+            </div>
+
+            <div id="global-download-indicator" class="global-download-indicator hidden">
+                <div class="global-download-header">
+                    <span class="global-download-title"><i
+                            class="fa-solid fa-cloud-arrow-down fa-bounce"></i> <span
+                            data-i18n="status_downloading">Downloading...</span></span>
+                    <span id="global-download-percent" class="global-download-percent-text">0%</span>
+                </div>
+                <div class="progress-bar-bg global-progress-bg">
+                    <div id="global-download-fill" class="progress-bar-fill global-progress-fill"></div>
+                </div>
+                <div id="global-download-name" class="global-download-name-text">
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="lang-btn" class="primary-btn small-btn sidebar-footer-lang-btn"><i
+                        class="fa-solid fa-globe"></i> <span id="lang-text">TR</span></button>
+                <button id="lock-btn" class="primary-btn small-btn sidebar-footer-lock-btn"><i class="fa-solid fa-lock"></i>
+                    <span data-i18n="logout_btn">Logout / Lock</span></button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <button id="toggle-sidebar-btn" class="icon-btn sidebar-toggle-btn" title="Toggle Sidebar">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+            <div id="chat-window" class="chat-window">
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="welcome-screen">
+                    <h1 data-i18n="app_title">Ablite Secure</h1>
+                    <p data-i18n="welcome_desc">Welcome to the secure and encrypted end-to-end AI experience.</p>
+                </div>
+                <!-- Messages -->
+                <div id="messages-container" class="messages-container hidden">
+                    <!-- Dinamik Mesajlar buraya eklenecek -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area glassmorphism">
+                <div class="chat-header-actions">
+                    <div class="model-selector-group">
+                        <label class="switch-wrapper" title="Toggle Thinking Process"
+                            data-i18n-title="thinking_toggle_title">
+                            <span class="thinking-toggle-label">
+                                <span data-i18n="thinking_toggle">Thinking (CoT)</span> 
+                                <span class="thinking-supported-text" data-i18n="if_supported">(If supported)</span>
+                            </span>
+                            <div class="switch">
+                                <input type="checkbox" id="thinking-toggle" />
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <div class="model-select-wrapper">
+                            <button id="model-select-btn" class="primary-btn small-btn model-select-button">
+                                <i class="fa-solid fa-microchip"></i> <span id="current-model-name"
+                                    data-i18n="model_selecting">Selecting Model...</span>
+                            </button>
+                            <button id="open-download-modal-btn" class="icon-btn model-download-button"
+                                title="Download New Model" data-i18n-title="download_new_model"><i
+                                    class="fa-solid fa-cloud-arrow-down"></i></button>
+                        </div>
+                    </div>
+                    <button id="stop-btn" class="primary-btn small-btn hidden stop-generating-button"><i
+                            class="fa-solid fa-stop"></i> <span data-i18n="stop_btn">Stop Generating</span></button>
+                </div>
+                <div class="input-box">
+                    <textarea id="message-input" data-i18n-placeholder="input_placeholder"
+                        placeholder="Send a message to Ablite..." rows="1"></textarea>
+                    <button id="send-btn" class="icon-btn" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="input-footer" data-i18n="input_footer">
+                    Ablite can make mistakes. Verify important information. All chats are end-to-end encrypted with
+                    AES-GCM.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- İndirme Modal (Gizli) -->
+    <div id="download-modal" class="modal-overlay hidden">
+        <div class="modal-box glassmorphism flex-modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cloud-arrow-down"></i> <span
+                        data-i18n="download_modal_title">Download New Model</span></h3>
+                <button id="close-download-modal-icon-btn" class="icon-btn modal-close-btn"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="modal-desc" data-i18n="download_modal_desc">Enter model repository ID from HuggingFace
+                (e.g. mlx-community/Qwen2.5-7B-Instruct-4bit)</p>
+            <p class="modal-warning"><i
+                    class="fa-solid fa-circle-info"></i> <span data-i18n="download_modal_warning">Ablite system uses
+                    Apple Silicon (MLX) infrastructure. Please download MLX compatible models or supported GGUF
+                    formatted models.</span></p>
+            <div class="repo-input-wrapper">
+                <input type="text" id="repo-input" data-i18n-placeholder="repo_input_placeholder"
+                    placeholder="Repository ID" />
+                <button id="start-download-btn" class="repo-submit-btn hidden" title="Start Download"><i class="fa-solid fa-arrow-right"></i></button>
+                <button id="cancel-download-btn" class="repo-cancel-btn hidden" title="Stop Download"><i class="fa-solid fa-stop"></i></button>
+            </div>
+
+            <div id="progress-container" class="progress-container hidden modal-progress-container">
+                <div class="progress-info">
+                    <span id="progress-status" data-i18n="status_starting">Starting...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div id="downloaded-models-list" class="modal-list-container">
+                <!-- İndirilen ve yarım kalan modeller buraya gelecek -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script type="module" src="/static/js/main.js"></script>
+
+    <!-- Model Seçim Modalı -->
+    <div id="model-select-modal" class="modal-overlay hidden">
+        <div class="modal-box glassmorphism flex-modal large-modal">
+            <div class="modal-header large-margin">
+                <h3><i class="fa-solid fa-microchip"></i> <span data-i18n="model_manager_title">Model Manager</span>
+                </h3>
+                <button id="close-model-select-btn" class="icon-btn modal-close-btn"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p class="modal-desc secondary large-margin"
+                data-i18n="model_manager_desc">
+                Select the model and variant you want to run. Only MLX compatible folders are listed.
+            </p>
+
+            <div id="model-selection-list" class="modal-list-container large-gap">
+                <!-- Modeller JS ile buraya yüklenecek -->
+            </div>
+
+            <div class="modal-footer-centered">
+                <button id="open-download-modal-from-select" class="primary-btn full-width-btn"><i
+                        class="fa-solid fa-cloud-arrow-down"></i> <span data-i18n="download_new_model_btn">Download New
+                        Model</span></button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

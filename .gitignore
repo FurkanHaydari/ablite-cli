@@ -1,1 +1,45 @@
-./env
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.env
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# SQLite databases
+*.sqlite3
+*.db
+chats.db
+
+# Config
+~/.config/ablite-cli/
+~/.config/ablite/
+
+# VS Code / IDEs
+.vscode/
+.idea/
+*.swp
