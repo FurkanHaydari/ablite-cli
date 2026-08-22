@@ -169,17 +169,21 @@ def _download_worker_thread(repo_id: str, process: subprocess.Popen):
 
 def start_download_background(repo_id: str) -> dict:
     """Starts download_worker.py in the background as a subprocess."""
-    repo_id = repo_id.strip().split('|')[0]
+    parts = repo_id.strip().split('|')
+    base_repo_id = parts[0]
+    allow_patterns = parts[1] if len(parts) > 1 else None
     
-    if not repo_id or ";" in repo_id or "&" in repo_id:
+    if not base_repo_id or ";" in base_repo_id or "&" in base_repo_id:
         return {"error": "ERR_INVALID_REPO"}
         
-    if repo_id in ACTIVE_DOWNLOAD_PROCESSES:
+    if base_repo_id in ACTIVE_DOWNLOAD_PROCESSES:
         return {"error": "ERR_DOWNLOAD_FAILED"}
 
     import sys
     python_exe = sys.executable
-    cmd = [python_exe, "-m", "ablite.download_worker", repo_id]
+    cmd = [python_exe, "-m", "ablite.download_worker", base_repo_id]
+    if allow_patterns:
+        cmd.extend(["--allow-patterns", allow_patterns])
     
     try:
         process = subprocess.Popen(
@@ -189,20 +193,20 @@ def start_download_background(repo_id: str) -> dict:
             text=True,
             bufsize=1 # Line buffered
         )
-        ACTIVE_DOWNLOAD_PROCESSES[repo_id] = process
-        ACTIVE_DOWNLOAD_STATUS[repo_id] = {
-            "repo_id": repo_id,
+        ACTIVE_DOWNLOAD_PROCESSES[base_repo_id] = process
+        ACTIVE_DOWNLOAD_STATUS[base_repo_id] = {
+            "repo_id": base_repo_id,
             "status": "status_starting",
             "progress": 0,
             "done": False,
             "error": None
         }
         
-        thread = threading.Thread(target=_download_worker_thread, args=(repo_id, process))
+        thread = threading.Thread(target=_download_worker_thread, args=(base_repo_id, process))
         thread.daemon = True
         thread.start()
         
-        return {"status": "started", "repo_id": repo_id}
+        return {"status": "started", "repo_id": base_repo_id}
 
     except Exception as e:
         logger.error(f"Failed to start download process: {str(e)}")

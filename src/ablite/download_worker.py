@@ -42,6 +42,7 @@ class JsonTqdm(_tqdm):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("repo_id")
+    parser.add_argument("--allow-patterns", type=str, default=None)
     args = parser.parse_args()
     
     repo_id = args.repo_id.strip()
@@ -49,7 +50,7 @@ def main():
         print(json.dumps({"error": "ERR_INVALID_REPO"}), flush=True)
         sys.exit(1)
 
-    allow_patterns = None
+    allow_patterns = args.allow_patterns
 
     try:
         sys.stdout.write(json.dumps({"status": "status_starting", "progress": 0}) + "\n")
