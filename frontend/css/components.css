@@ -239,6 +239,42 @@ input:checked + .slider:before {
     backdrop-filter: blur(10px);
     transition: all 0.3s;
     display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.memory-monitor-toast i.fa-microchip {
+    margin-right: 4px;
+    opacity: 0.8;
+}
+
+.monitor-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--border-color);
+    margin: 0 4px;
+    opacity: 0.5;
+}
+
+.unload-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+}
+
+.unload-btn:hover {
+    color: var(--danger-color);
+    background: rgba(255, 59, 48, 0.1);
+    opacity: 1;
 }
 
 /* --- Global Download Indicator Additions --- */

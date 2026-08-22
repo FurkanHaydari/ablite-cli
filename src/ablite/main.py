@@ -109,18 +109,23 @@ async def get_memory_stats():
     
     mem = psutil.virtual_memory()
     
-    # Values in GB
+    # Calculate used memory properly based on available memory
+    # (mem.used is often misleading on macOS/Linux due to cached/wired memory)
+    used_bytes = mem.total - mem.available
     total_gb = mem.total / (1024 ** 3)
-    used_gb = mem.used / (1024 ** 3)
+    used_gb = used_bytes / (1024 ** 3)
     
-    if mem.percent >= 99.0:
+    # Calculate exact percentage based on the used bytes
+    calculated_percent = (used_bytes / mem.total) * 100 if mem.total > 0 else 0
+    
+    if calculated_percent >= 99.0:
         def shutdown():
             time.sleep(2)
             os._exit(1)
         threading.Thread(target=shutdown).start()
-        return {"total": round(total_gb, 2), "used": round(used_gb, 2), "percent": mem.percent, "exit": True}
+        return {"total": round(total_gb, 2), "used": round(used_gb, 2), "percent": calculated_percent, "exit": True}
         
-    return {"total": round(total_gb, 2), "used": round(used_gb, 2), "percent": mem.percent, "exit": False}
+    return {"total": round(total_gb, 2), "used": round(used_gb, 2), "percent": calculated_percent, "exit": False}
 
 @app.get("/api/models", dependencies=[Depends(require_auth)])
 def api_models():
@@ -129,6 +134,19 @@ def api_models():
 
 class ModelSelectRequest(BaseModel):
     repo_id: str
+
+@app.post("/api/model/unload", dependencies=[Depends(require_auth)])
+def api_unload_model():
+    from ablite.model_runner import unload_model
+    import ablite.model_runner as runner_module
+    import gc
+    try:
+        unload_model()
+        runner_module._runner = None
+        gc.collect()
+        return {"status": "ok", "message": "Model unloaded from RAM"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/config/model", dependencies=[Depends(require_auth)])
 def set_active_model(req: ModelSelectRequest):

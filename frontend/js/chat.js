@@ -278,7 +278,7 @@ export async function sendMessage() {
         const retryHtml = `<br/><br/><button class="retry-btn" data-text="${safeText}" style="background: none; border: 1px solid var(--border-color); color: var(--text-color); padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.9em;"><i class="fa-solid fa-rotate-right" style="color: var(--danger-color);"></i> Yeniden Dene</button>`;
         
         if (err.name === 'AbortError') {
-            botContentDiv.innerHTML += `<br/><span class="error-text"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger-color);"></i> *[Response Stopped]*</span>` + retryHtml;
+            botContentDiv.innerHTML += `<br/><span class="error-text"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger-color);"></i> *[User Cancelled]*</span>` + retryHtml;
         } else {
             let displayError = err.message || "Unknown error";
             if (Array.isArray(displayError)) displayError = JSON.stringify(displayError);

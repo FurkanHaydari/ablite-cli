@@ -97,4 +97,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (dom.sendBtn) dom.sendBtn.addEventListener('click', sendMessage);
     if (dom.stopBtn) dom.stopBtn.addEventListener('click', stopGeneration);
+    
+    // 5. Memory Management
+    if (dom.unloadModelBtn) {
+        dom.unloadModelBtn.addEventListener('click', async () => {
+            const originalHTML = dom.unloadModelBtn.innerHTML;
+            dom.unloadModelBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+            stopGeneration(); // Stop any ongoing streams
+            try {
+                const res = await fetch('/api/model/unload', { method: 'POST', headers: { 'Content-Type': 'application/json' }});
+                if (res.ok) {
+                    dom.unloadModelBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else {
+                    dom.unloadModelBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                }
+            } catch (e) {
+                console.error("Failed to unload model:", e);
+                dom.unloadModelBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+            setTimeout(() => { dom.unloadModelBtn.innerHTML = originalHTML; }, 2000);
+        });
+    }
 });

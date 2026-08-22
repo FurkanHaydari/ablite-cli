@@ -39,8 +39,10 @@
     <div id="app-container" class="app-container hidden">
         <!-- Memory Monitor -->
         <div id="memory-monitor" class="memory-monitor-toast">
+            <button id="unload-model-btn" class="unload-btn" title="Unload Model from RAM"><i class="fa-solid fa-power-off"></i></button>
+            <div class="monitor-divider"></div>
             <i class="fa-solid fa-microchip"></i> RAM: <span id="mem-used">0</span> / <span id="mem-total">0</span> GB
-            (<span id="mem-percent">0</span>%)
+            <span style="opacity: 0.7; margin-left: 2px;">(<span id="mem-percent">0</span>%)</span>
         </div>
         <!-- Sidebar -->
         <aside class="sidebar glassmorphism">

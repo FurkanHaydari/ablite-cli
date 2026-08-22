@@ -15,6 +15,7 @@ export const dom = {
     
     // Memory
     memMonitor: document.getElementById('memory-monitor'),
+    unloadModelBtn: document.getElementById('unload-model-btn'),
     memUsed: document.getElementById('mem-used'),
     memTotal: document.getElementById('mem-total'),
     memPercent: document.getElementById('mem-percent'),

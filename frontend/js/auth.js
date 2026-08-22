@@ -10,7 +10,7 @@ export function startMemoryMonitor() {
     if (memoryInterval) clearInterval(memoryInterval);
     if (!dom.memMonitor) return;
 
-    dom.memMonitor.style.display = 'block';
+    dom.memMonitor.style.display = 'flex';
 
     memoryInterval = setInterval(async () => {
         try {
